@@ -1,4 +1,7 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Калькулятор ипотеки</title><style>body{max-width:1024px;margin:12px auto}</style>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Калькулятор ипотеки</title><style>body{max-width:1024px;margin:12px auto}#anya #extras>div{border-top:1px solid var(--line);margin:12px 0;padding-top:10px}
+#anya .compare:last-child{font-weight:700;color:var(--a)}
+#anya{--plan:light-dark(#bf5410,#ffad69)}
+</style>
 <style>
 #anya{color-scheme:light dark;--paper:light-dark(white,#222826);--ink:light-dark(#192e28,#eef5f1);--dim:light-dark(#566962,#b6c7bf);--line:light-dark(#dde6e1,#414944);--mint:light-dark(#ddf5e8,#164837);--a:light-dark(#00775c,#66dbb7);--b:light-dark(#8552bf,#c397ff);background:light-dark(#f2f5f2,#161a18);font:14px/1.45 system-ui;color:var(--ink);padding:18px;border-radius:20px;container-type:inline-size;font-variant-numeric:tabular-nums}
 #anya *{box-sizing:border-box}
@@ -26,6 +29,9 @@
 #anya summary{cursor:pointer;font-weight:600;margin:16px 0 8px}
 @container(max-width:770px){#anya .layout{grid-template-columns:1fr}}
 @container(max-width:400px){#anya section{padding:10px}#anya .compare{font-size:11px;grid-template-columns:1fr 1fr 1.35fr}#anya .pair{gap:5px}#anya input,#anya select{padding:8px 4px;font-size:16px}}
+#anya #extras>div{border-top:1px solid var(--line);margin:12px 0;padding-top:10px}
+#anya .compare:last-child{font-weight:700;color:var(--a)}
+#anya{--plan:light-dark(#bf5410,#ffad69)}
 </style>
 <div id="anya" lang="ru">
 <header><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#08775d"/><path d="M7 17L18 8L29 17M11 16V27H25V16M16 27V20H20V27" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>Калькулятор ипотеки</header>
@@ -35,19 +41,18 @@
 <div class="pair"><label>Ставка, % годовых<input id="rate" value="9" inputmode="decimal"></label><label>Осталось месяцев<input id="term" value="180" inputmode="numeric"></label></div>
 <label>Платёж из банка, ₽ в месяц<input id="bank" inputmode="decimal"></label>
 <small id="hint"></small>
-<hr><h2>Досрочные взносы</h2>
-<div id="extras"></div><button class="add" id="add">＋ Добавить взнос</button>
-<small style="margin-top:10px">Месяц 1 — ближайший платёж. В стратегии «С доплатой» вы вносите разницу до исходного платежа досрочно. Указанные выше взносы добавляются сверх этой суммы.</small>
+<hr><h2>Мой план</h2><small>Задайте периоды или совместите несколько взносов в одном месяце.</small><div id="extras"></div><button class="add" id="add">＋ Добавить взнос</button>
+<small style="margin-top:10px">Месяц 1 — ближайший платёж. Конечный месяц включён. «Снизить и доплачивать» возвращает разницу до исходного платежа каждый месяц выбранного периода, даже при разовом взносе. Для одной только доплаты укажите 0 ₽.</small>
 </section>
 <section><div id="error" role="alert"></div><div id="results">
 <div class="hero" aria-live="polite" id="hero"></div>
 <h2>Остаток долга</h2>
-<div class="legend"><span><i style="border-top-style:dashed"></i>Без взносов</span><span><i style="color:var(--a)"></i>Сокращать срок / с доплатой</span><span><i style="color:var(--b)"></i>Снижать платёж</span></div>
+<div class="legend"><span><i style="color:var(--plan)"></i>Мой план</span><span><i style="border-top-style:dashed"></i>Без взносов</span><span><i style="color:var(--a)"></i>Сокращать срок / с доплатой</span><span><i style="color:var(--b)"></i>Снижать платёж</span></div>
 <div id="graph"></div>
-<small>Зелёная линия общая для двух стратегий. При одинаковых суммах и датах списания остаток долга совпадает.</small>
+<small>Для сравнения те же взносы рассчитаны по каждой стратегии отдельно. Сокращение срока и постоянная доплата дают одну кривую. Совпадающие линии перекрываются.</small>
 <div id="totals"></div>
-<details open><summary id="month"></summary><input type="range" min="1" value="12" id="slider" aria-label="Месяц графика"><div id="snapshot"></div></details>
-<details><summary>Как считается ипотека</summary><small>Примерные данные можно заменить своими. Аннуитет, фиксированная ставка, проценты за месяц равны 1/12 годовой ставки на остаток. Взнос списывается после обычного платежа. При снижении платежа банк сохраняет дату окончания, а новая сумма действует со следующего месяца. Если очередной взнос покрывает весь остаток, кредит закрывается раньше. При сокращении срока меняется только последний платёж. Платёж из банка в пределах 50 копеек от расчётного считаем равным расчётному. Страховка, комиссии и точные дни не учтены. Суммы округлены до рубля при показе.</small></details>
+<h2 style="margin-top:20px">Мой план по месяцам</h2><div class="legend"><span><i style="color:var(--a)"></i>Обязательный</span><span><i style="color:var(--b)"></i>Разница</span><span><i style="color:var(--plan)"></i>Взносы</span></div><div id="flows"></div><details open><summary id="month"></summary><input type="range" min="1" value="12" id="slider" aria-label="Месяц графика"><div id="snapshot"></div></details>
+<details><summary>Как считается ипотека</summary><small>Примерные данные можно заменить своими. Аннуитет, фиксированная ставка, проценты за месяц равны 1/12 годовой ставки на остаток. Взнос списывается после обычного платежа. При снижении платежа банк сохраняет дату окончания, а новая сумма действует со следующего месяца. Если очередной взнос покрывает весь остаток, кредит закрывается раньше. При сокращении срока меняется только последний платёж. Платёж из банка в пределах 50 копеек от расчётного считаем равным расчётному. Если взносы совпали, сначала сокращаем срок, затем пересчитываем платёж на оставшийся срок. Доплату учитываем один раз за месяц. Страховка, комиссии и точные дни не учтены. Суммы округлены до рубля при показе.</small></details>
 </div></section></div></div>
 <script>
 (()=>{
@@ -55,30 +60,46 @@ const $=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('ru-
 function pay(d,r,n){return r?d*r/-Math.expm1(-n*Math.log1p(r)):d/n}
 function run(d,r,n,p,rules,mode){
 const budget=p
-let rows=[{d}],interest=0
-for(let m=1;m<=n&&d>.00001;m++){
-let i=d*r,q=m===n?d+i:Math.min(p,d+i)
+let rows=[{d}],interest=0,end=n
+for(let m=1;m<=end&&d>.00001;m++){
+let i=d*r,q=m===end?d+i:Math.min(p,d+i)
 interest+=i;d=Math.max(0,d+i-q)
-let extra=mode?Math.min(d,rules.reduce((s,[x,t,k])=>s+(m===t||k&&m>t&&(m-t)%k===0?x:0),0)):0
-const difference=mode===3?Math.min(d,Math.max(0,budget-q)):0
-extra=difference+Math.min(extra,d-difference)
-d-=extra
+let term=0,lower=0,top=mode===3
+for(let [x,t,k,z,u] of rules){
+ if(!mode||m<t||m>(u||n))continue
+ if(mode===4&&z===3)top=true
+ if(m!==t&&(!k||(m-t)%k))continue
+ if(mode===1||mode===4&&z===1)term+=x
+ else lower+=x
+}
+term=Math.min(d,term);d-=term
+if(term&&d>.00001){
+ const left=r?-Math.log1p(-d*r/p)/Math.log1p(r):d/p
+ end=Math.min(end,m+Math.max(1,Math.ceil(left-1e-9)))
+}
+const difference=top?Math.min(d,Math.max(0,budget-q)):0
+lower=Math.min(d-difference,lower)
+d-=difference+lower
 if(d<.00001)d=0
-rows.push({d,q,extra,i,difference})
-if(mode>=2&&extra&&d&&m<n)p=pay(d,r,n-m)
+rows.push({d,q,extra:term+lower+difference,i,difference,term,lower})
+if((lower||difference)&&d&&m<end)p=pay(d,r,end-m)
 }
 return {rows,interest,len:rows.length-1}
 }
 let data=[],n,base
-function add([x,t,k]=[100000,1,0]){
+function add([x,t,k,z,u]=[100000,1,0,1,'']){
 let el=document.createElement('div')
-el.innerHTML='<div class="pair"><label>Сумма, ₽<input inputmode="decimal"></label><label>С месяца №<input inputmode="numeric"></label></div><div class="row"><label style="flex:1">Повтор<select><option value="0">Один раз</option><option value="1">Каждый месяц</option><option value="3">Раз в квартал</option><option value="12">Раз в год</option></select></label><button aria-label="Удалить взнос">×</button></div>'
-el.querySelectorAll('input,select').forEach((a,i)=>a.value=[x,t,k][i])
+el.innerHTML='<div class="row"><label style="flex:1">Стратегия<select><option value="1">Сократить срок</option><option value="2">Снизить платёж</option><option value="3">Снизить и доплачивать</option></select></label><button aria-label="Удалить взнос">×</button></div><div class="pair"><label>Сумма, ₽<input inputmode="decimal"></label><label>Повтор<select><option value="0">Один раз</option><option value="1">Ежемесячно</option><option value="3">Ежеквартально</option><option value="12">Ежегодно</option></select></label><label>С месяца №<input inputmode="numeric"></label><label>По месяц №<input placeholder="До конца" inputmode="numeric"></label></div>'
+let [strategy,amount,repeat,start,last]=el.querySelectorAll('input,select')
+el.parts=[amount,start,repeat,strategy,last]
+el.parts.forEach((a,i)=>a.value=[x,t,k,z,u][i])
+function sync(){last.disabled=repeat.value==='0'&&strategy.value!=='3';if(last.disabled)last.value=''}
+strategy.oninput=repeat.oninput=sync;sync()
 el.querySelector('button').onclick=()=>{el.remove();update()}
 $('extras').append(el)
 }
 const ids=['debt','rate','term','bank']
-function state(){return {values:ids.map(id=>$(id).value),rules:Array.from($('extras').children,e=>Array.from(e.querySelectorAll('input,select'),a=>a.value)),month:$('slider').value}}
+function state(){return {values:ids.map(id=>$(id).value),rules:Array.from($('extras').children,e=>e.parts.map(a=>a.value)),month:$('slider').value}}
 function update(save=true){
 let s=state(),[d,rate,l,b]=s.values.map(num),r=rate/1200,rules=s.rules.map(a=>a.map(num))
 if(save)window.openai?.setWidgetState?.({privateContent:s,modelContent:null}).catch(()=>{})
@@ -89,7 +110,7 @@ let auto=pay(d,r,l),p=s.values[3].trim()?b:auto
 $('bank').placeholder=fmt(auto)
 $('hint').textContent='Если оставить пустым, расчётный платёж — '+fmt(auto)+'.'
 if(!(p>d*r&&p<=1e13))return fail('Платёж должен превышать проценты за первый месяц ('+fmt(d*r)+').')
-if(rules.some(([x,t,k])=>!(x>=0&&x<=1e12&&Number.isInteger(t)&&t>=1&&t<=l&&[0,1,3,12].includes(k))))return fail('Проверьте сумму взноса и номер месяца от 1 до '+l+'.')
+if(rules.some(([x,t,k,z,u])=>!((u===0||Number.isInteger(u)&&u>=t&&u<=l)&&x>=0&&x<=1e12&&Number.isInteger(t)&&t>=1&&t<=l&&[0,1,3,12].includes(k))))return fail('Проверьте сумму взноса и границы периода от 1 до '+l+'.')
 n=l;base=d
 if(Math.abs(p-auto)<=.5)p=auto
 else{
@@ -97,36 +118,47 @@ n=Math.ceil((r?-Math.log1p(-d*r/p)/Math.log1p(r):d/p)-1e-9)
 if(n>1200||n<1)return fail('Проверьте платёж и срок. Расчёт доступен до 100 лет.')
 if(n!==l)$('hint').textContent='При таком платеже срок составит '+n+' мес. вместо '+l+'. В сравнении использован срок по платежу. Взносы после закрытия не учитываются.'
 }
-data=[0,1,2,3].map(m=>run(d,r,n,p,rules,m))
+data=[0,1,2,3,4].map(m=>run(d,r,n,p,rules,m))
 fail('');$('results').hidden=false
-let [a,c,f]=data
-$('hero').innerHTML='Экономия при сокращении срока или снижении платежа с доплатой<strong>'+fmt(a.interest-c.interest)+'</strong>'+(a.len>c.len?'Ипотека закроется на '+dur(a.len-c.len)+' раньше.':'Срок останется прежним.')+' При снижении платежа без доплаты экономия составит '+fmt(a.interest-f.interest)+'.'
+let a=data[0],c=data[4]
+$('hero').innerHTML='Мой план · экономия на процентах<strong>'+fmt(a.interest-c.interest)+'</strong>'+(a.len>c.len?'Ипотека закроется на '+dur(a.len-c.len)+' раньше.':'Срок останется прежним.')+' Срок по плану — '+dur(c.len)+'.'
 $('totals').innerHTML=row('Стратегия','Срок','Проценты',true)+data.map((v,j)=>row(names[j],dur(v.len),fmt(v.interest))).join('')
 $('slider').max=n;inspect()
 }
-const names=['Без взносов','Срок ↓','Платёж ↓','С доплатой']
+const names=['Без взносов','Срок ↓','Платёж ↓','С доплатой','Мой план']
 function row(a,b,c,h=false){let tag=h?'small':'span';return '<div class="compare">'+[a,b,c].map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</div>'}
 function breakdown(a){
-return '<div style="background:var(--mint);padding:14px;border-radius:12px;margin:12px 0">'+(a?'С доплатой за месяц — <b>'+fmt(a.q+a.extra)+'</b><br><small>Обязательный платёж '+fmt(a.q)+'<br>Разница до исходного платежа '+fmt(a.difference)+'<br>Дополнительные взносы '+fmt(a.extra-a.difference)+'</small>':'С доплатой ипотека уже закрыта.')+'</div>'
+return '<div style="background:var(--mint);padding:14px;border-radius:12px;margin:12px 0">'+(a?'Мой план за месяц — <b>'+fmt(a.q+a.extra)+'</b><br><small>Обязательный платёж '+fmt(a.q)+'<br>Разница до исходного платежа '+fmt(a.difference)+'<br>На сокращение срока '+fmt(a.term)+'<br>На снижение платежа '+fmt(a.lower)+'</small>':'По плану ипотека уже закрыта.')+'</div>'
 }
 function inspect(){
 if(!data.length||$('results').hidden)return
 let m=+$('slider').value
 $('month').textContent='Платежи за '+m+'-й месяц'
-$('snapshot').innerHTML=row('Стратегия','Обязат.','Досрочно',true)+data.map((v,j)=>{let a=v.rows[m];return row(names[j],a?fmt(a.q):'Закрыта',a?fmt(a.extra):'—')}).join('')+breakdown(data[3].rows[m])+row('Остаток','', 'После взноса',true)+data.map((v,j)=>row(names[j],'',fmt(v.rows[m]?.d||0))).join('')
+$('snapshot').innerHTML=row('Стратегия','Обязат.','Досрочно',true)+data.map((v,j)=>{let a=v.rows[m];return row(names[j],a?fmt(a.q):'Закрыта',a?fmt(a.extra):'—')}).join('')+breakdown(data[4].rows[m])+row('Остаток','', 'После взноса',true)+data.map((v,j)=>row(names[j],'',fmt(v.rows[m]?.d||0))).join('')
 let w=Math.max(210,$('graph').clientWidth),x=i=>52+(w-64)*i/n,y=d=>155-140*d/base
 let svg='<svg width="100%" height="186" font-size="11" fill="currentColor" role="img" aria-label="Остаток долга по месяцам">'
 for(let j of [0,.5,1])svg+='<path d="M52 '+y(base*j)+'H'+(w-12)+'" stroke="var(--line)"/><text y="'+(y(base*j)+4)+'">'+(base*j).toLocaleString('ru',{notation:'compact',maximumFractionDigits:1})+'</text>'
 for(let j of [0,.5,1])svg+='<text x="'+x(n*j)+'" y="176" text-anchor="'+(j===1?'end':j?'middle':'start')+'">'+(j===1?n+' мес.':Math.round(n*j))+'</text>'
-svg+='<path stroke="currentColor" opacity=".45" d="M'+x(m)+' 12V155"/>'
-data.slice(0,3).forEach((v,j)=>{let color=['currentColor','var(--a)','var(--b)'][j];svg+='<path fill="none" stroke="'+color+'" stroke-width="2.6" '+(!j?'stroke-dasharray="5 4"':'')+' d="M'+v.rows.map((a,i)=>x(i)+' '+y(a.d)).join('L')+'"/>';if(v.rows[m])svg+='<circle r="4" fill="'+color+'" cx="'+x(m)+'" cy="'+y(v.rows[m].d)+'"/>'})
+svg+='<path stroke="currentColor" opacity=".45" d="M'+x(m)+' 12V155"/>';
+[...data.slice(0,3),data[4]].forEach((v,j)=>{let color=['currentColor','var(--a)','var(--b)','var(--plan)'][j];svg+='<path fill="none" stroke="'+color+'" stroke-width="'+(j===3?3.5:2)+'" '+(!j?'stroke-dasharray="5 4"':'')+' d="M'+v.rows.map((a,i)=>x(i)+' '+y(a.d)).join('L')+'"/>';if(v.rows[m])svg+='<circle r="4" fill="'+color+'" cx="'+x(m)+'" cy="'+y(v.rows[m].d)+'"/>'})
 $('graph').innerHTML=svg+'</svg>'
+const months=data[4].rows.slice(1),peak=Math.max(...months.map(a=>a.q+a.extra))
+let bars='<svg width="100%" height="130" role="img" aria-label="Состав ежемесячных платежей"><text x="0" y="12" font-size="11" fill="currentColor">'+fmt(peak)+' максимум</text>'
+months.forEach((a,j)=>{
+ let bottom=108
+ ;[a.q,a.difference,a.term+a.lower].forEach((v,k)=>{
+ let h=v*87/peak;bottom-=h
+ bars+='<rect x="'+x(j)+'" y="'+bottom+'" width="'+((w-64)/n+.1)+'" height="'+h+'" fill="var(--'+['a','b','plan'][k]+')"/>'
+ })
+})
+$('flows').innerHTML=bars+'<path stroke="currentColor" d="M'+x(m-.5)+' 17V111"/><text x="'+Math.max(35,Math.min(w-35,x(m-.5)))+'" y="125" text-anchor="middle" fill="currentColor" font-size="11">'+m+' мес.</text></svg>'
+for(const id of ['graph','flows'])$(id).onclick=e=>{$('slider').value=Math.max(1,Math.round((e.clientX-$(id).getBoundingClientRect().left-52)*n/(w-64)+(id==='flows'?.5:0)));inspect()}
 }
 function restore(s){
 $('extras').replaceChildren()
 if(s?.values?.length===4&&Array.isArray(s.rules)){ids.forEach((id,i)=>{if($(id).value!==s.values[i])$(id).value=s.values[i]});s.rules.forEach(add)}
-else add([15000,1,1])
-$('slider').max=1200;$('slider').value=s?.month||12;update(false)
+else {add([15000,1,1,2,12]);add([15000,13,1,1,''])}
+$('slider').max=1200;$('slider').value=s?.month||13;update(false)
 }
 $('fields').oninput=()=>update()
 $('add').onclick=()=>{add();update()}
